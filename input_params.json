@@ -1,0 +1,45 @@
+{
+  "config_version": "1.0",
+  "pipeline": {
+    "use_geometric_route": false,
+    "enable_training_assets": true,
+    "use_external_reference": true
+  },
+  "paths": {
+    "reference_root": "/home/.../inputs/fe0",
+    "defect_inputs": ["/home/.../inputs/fe2","sdsdasd"],
+    "outputs_root": "outputs"
+  },
+  "reference": {
+    "lattice": "bcc",
+    "a0": 2.536,
+    "cells": [6, 6, 6],
+    "element": "Fe"
+  },
+  "preprocessing": {
+    "smoothing_level_inference": 0,
+    "smoothing_level_training": 0
+  },
+  "graph_construction": {
+
+  },
+  "training": {
+    "file_index": 15,
+    "max_graph_size": 15,
+    "max_graph_variations": 100
+  },
+  "clustering": {
+    
+    "cutoff": 3.5,
+    "tolerance": 3.1,
+    "divisions": 3,
+    "iterations": 4
+  },
+  "predictor": {
+    "feature_columns": [
+      "surface_area",
+      "filled_volume",
+      "cluster_size"
+    ]
+  }
+}
