@@ -1,0 +1,42 @@
+{
+ "fe_300K.dump": {
+  "what": "Fe bcc at 300 K, 20 atoms removed as a compact cluster",
+  "lattice": "bcc",
+  "a0": 2.8569,
+  "removed": 20,
+  "counts": {
+   "delaunay": 20,
+   "sba": 20
+  }
+ },
+ "ni_wave.dump": {
+  "what": "Ni fcc at 300 K, 20 atoms removed, displaced by a shear wave of 0.5 a0",
+  "lattice": "fcc",
+  "a0": 3.533,
+  "removed": 20,
+  "counts": {
+   "delaunay": 27,
+   "sba": 20
+  }
+ },
+ "fe_flowed.dump": {
+  "what": "Fe bcc stretched by MD until it flowed, 100 atoms removed before",
+  "lattice": "bcc",
+  "a0": 2.8569,
+  "removed": 100,
+  "counts": {
+   "delaunay": 108,
+   "sba": 104
+  }
+ },
+ "fe_900K.dump": {
+  "what": "Fe bcc at 900 K, 10 atoms removed",
+  "lattice": "bcc",
+  "a0": 2.866,
+  "removed": 10,
+  "counts": {
+   "delaunay": 1,
+   "sba": 10
+  }
+ }
+}
