@@ -9,14 +9,14 @@
    "sba": 20
   }
  },
- "ni_wave.dump": {
-  "what": "Ni fcc at 300 K, 20 atoms removed, displaced by a shear wave of 0.5 a0",
+ "ni_compressed.dump": {
+  "what": "Ni fcc compressed by MD to 10 % at 300 K, where it starts to flow, 50 atoms removed before",
   "lattice": "fcc",
   "a0": 3.533,
-  "removed": 20,
+  "removed": 50,
   "counts": {
-   "delaunay": 27,
-   "sba": 20
+   "delaunay": 32,
+   "sba": 50
   }
  },
  "fe_flowed.dump": {

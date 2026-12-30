@@ -37,7 +37,7 @@ comparison, and does not change the result or its `status`. `--method delaunay` 
 | `--method` | What it does | When |
 |---|---|---|
 | `delaunay` | finds the holes of the Delaunay tessellation and lays a rigid lattice around each | crystals at rest, near room temperature, or homogeneously strained |
-| `sba` | Site Balance Analysis: numbers the sites of the crystal by walking its bonds and finds the empty ones | also displacement waves, high temperature and plastic flow |
+| `sba` | Site Balance Analysis: numbers the sites of the crystal by walking its bonds and finds the empty ones | also high temperature and plastic flow |
 
 `sba` looks at the crystal and takes one of two modes by itself; `mode` in the output says which:
 
@@ -59,10 +59,10 @@ crystal that flowed takes longer. Nothing is printed until the end.
 |---|---|---|---|---|
 | `fe_300K.dump`: Fe at 300 K, one compact cluster | 20 | 20 | 20 | whole |
 | `fe_900K.dump`: Fe at 900 K | 10 | 1 | 10 | whole |
-| `ni_wave.dump`: Ni at 300 K, displaced by a shear wave of 0.5 a0 | 20 | 27 | 20 | whole |
+| `ni_compressed.dump`: Ni compressed by MD to 10 %, where it starts to flow | 50 | 32 | 50 | whole |
 | `fe_flowed.dump`: Fe stretched by MD until it flowed | 100 | 108 | 104 | local |
 
-    openvancy examples/ni_wave.dump --lattice fcc --a0 3.533
+    openvancy examples/ni_compressed.dump --lattice fcc --a0 3.533
 
 In a crystal that flowed no method is exact, the count depends a little on `--a0` (`sba` gives 106 without it), and the flow itself can create vacancies.
 
