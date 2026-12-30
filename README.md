@@ -15,7 +15,7 @@ or, from a copy of the repository:
 
 Python 3.10 or later. `requirements.txt` has the two dependencies, NumPy and SciPy; `pip install` brings them by itself.
 
-Up to 0.0.4.0, `openvancy` was another program, with a graphical interface: `pip install openvancy==0.0.4.0`, or the `legacy` branch.
+Up to 0.0.4.0, `openvancy` was another program, with a graphical interface: `pip install openvancy==0.0.4.0`. The `legacy` branch keeps the earlier code of this repository (0.0.3.3).
 
 ## Use
 
