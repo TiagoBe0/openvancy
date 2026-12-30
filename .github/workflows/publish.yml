@@ -27,7 +27,7 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: pip install . ${{ matrix.pins }}
-      - run: python tests/test_delaunayvac.py
+      - run: python tests/test_openvancy.py
 
   build:
     needs: test

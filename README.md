@@ -1,27 +1,29 @@
-# delaunayvac
+# openvancy
 
 Vacancies of a bcc or fcc crystal from one MD snapshot. It needs no initial configuration: only the positions, the box and the lattice.
 
 ## Install
 
-    pip install delaunayvac
+    pip install openvancy
 
 or, from a copy of the repository:
 
-    git clone https://github.com/TiagoBe0/delaunayvac.git
-    cd delaunayvac
+    git clone https://github.com/TiagoBe0/openvancy.git
+    cd openvancy
     pip install -r requirements.txt
     pip install .
 
 Python 3.10 or later. `requirements.txt` has the two dependencies, NumPy and SciPy; `pip install` brings them by itself.
 
+Up to 0.0.4.0, `openvancy` was another program, with a graphical interface: `pip install openvancy==0.0.4.0`, or the `legacy` branch.
+
 ## Use
 
-    delaunayvac dump.file --lattice bcc
-    delaunayvac dump.file --lattice fcc --a0 3.52 --out sites.csv
+    openvancy dump.file --lattice bcc
+    openvancy dump.file --lattice fcc --a0 3.52 --out sites.csv
 
-    import delaunayvac as dv
-    r = dv.find_dump("dump.file", "bcc")             # or dv.find(positions, box, "bcc")
+    import openvancy as ov
+    r = ov.find_dump("dump.file", "bcc")             # or ov.find(positions, box, "bcc")
     len(r.vacancies), r.size_histogram, r.status, r.warnings
     len(r.delaunay)                                # what the Delaunay method finds; None if it could not be applied
 
@@ -60,7 +62,7 @@ crystal that flowed takes longer. Nothing is printed until the end.
 | `ni_wave.dump`: Ni at 300 K, displaced by a shear wave of 0.5 a0 | 20 | 27 | 20 | whole |
 | `fe_flowed.dump`: Fe stretched by MD until it flowed | 100 | 108 | 104 | local |
 
-    delaunayvac examples/ni_wave.dump --lattice fcc --a0 3.533
+    openvancy examples/ni_wave.dump --lattice fcc --a0 3.533
 
 In a crystal that flowed no method is exact, the count depends a little on `--a0` (`sba` gives 106 without it), and the flow itself can create vacancies.
 
@@ -75,7 +77,7 @@ In a crystal that flowed no method is exact, the count depends a little on `--a0
 
 ## Tests
 
-    python tests/test_delaunayvac.py
+    python tests/test_openvancy.py
 
 ## License
 

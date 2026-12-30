@@ -1,4 +1,4 @@
-"""Command line: delaunayvac DUMP --lattice bcc [--method both|delaunay|sba]"""
+"""Command line: openvancy DUMP --lattice bcc [--method both|delaunay|sba]"""
 import argparse
 import json
 import os
@@ -18,7 +18,7 @@ def warning_lines(said):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="delaunayvac", description="Vacancies of a bcc or fcc crystal in one LAMMPS dump, without a reference configuration.")
+    ap = argparse.ArgumentParser(prog="openvancy", description="Vacancies of a bcc or fcc crystal in one LAMMPS dump, without a reference configuration.")
     ap.add_argument("dump", help="text dump: one frame, orthogonal periodic box, Angstrom, columns x y z, xu yu zu or xs ys zs; .gz too")
     ap.add_argument("--lattice", required=True, choices=("bcc", "fcc"))
     ap.add_argument("--a0", type=float, help="approximate lattice parameter (Angstrom); default, from the volume per atom")
@@ -29,15 +29,15 @@ def main(argv=None):
     ap.add_argument("--version", action="version", version=__version__)
     a = ap.parse_args(argv)
     if a.out and os.path.exists(a.out):  # before the calculation
-        sys.exit(f"delaunayvac: {a.out} exists")
+        sys.exit(f"openvancy: {a.out} exists")
     try:
         r = find_dump(a.dump, a.lattice, a.a0, a.method)
         if a.out:
             write_csv(a.out, r)
     except (ValueError, OSError, QhullError) as e:
-        sys.exit(f"delaunayvac: {e}")
+        sys.exit(f"openvancy: {e}")
     except MemoryError:
-        sys.exit("delaunayvac: not enough memory for this crystal")
+        sys.exit("openvancy: not enough memory for this crystal")
     if a.json:
         print(json.dumps(dict(version=__version__, method=r.method, mode=r.mode, status=r.status, n_vacancies=len(r.vacancies), n_doubtful=len(r.doubtful),
                               size_histogram=r.size_histogram, support=r.support, a0=r.a0, scale=r.scale.tolist(), warnings=r.warnings,

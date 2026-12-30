@@ -3,22 +3,23 @@ requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "delaunayvac"
+name = "openvancy"
 description = "Vacancies of bcc and fcc crystals from one MD snapshot, without a reference configuration"
 readme = "README.md"
+authors = [{ name = "E.Bringa-S.Bergamin-SiMaF" }]
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 dynamic = ["version", "dependencies"]
 
 [project.urls]
-Repository = "https://github.com/TiagoBe0/delaunayvac"
+Repository = "https://github.com/TiagoBe0/openvancy"
 
 [project.scripts]
-delaunayvac = "delaunayvac.__main__:main"
+openvancy = "openvancy.__main__:main"
 
 [tool.setuptools.dynamic]
-version = { attr = "delaunayvac.__version__" }
+version = { attr = "openvancy.__version__" }
 dependencies = { file = ["requirements.txt"] }
 
 [tool.setuptools.packages.find]
